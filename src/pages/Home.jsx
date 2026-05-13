@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import FilterBar from '../components/FilterBar'
+import CountryCard from '../components/CountryCard'
 
 function Home() {
   const [search, setSearch] = useState('')
@@ -10,6 +11,7 @@ function Home() {
 
   async function handleSearch(e) {
     const value = e.target.value
+
     setSearch(value)
 
     if (value.trim() === '') {
@@ -17,7 +19,10 @@ function Home() {
       return
     }
 
-    const res = await fetch(`https://restcountries.com/v3.1/name/${value}`)
+    const res = await fetch(
+      `https://restcountries.com/v3.1/name/${value}`
+    )
+
     const data = await res.json()
 
     if (Array.isArray(data)) {
@@ -28,10 +33,15 @@ function Home() {
   }
 
   const displayed = [...countries]
-    .filter((country) => region === 'All' || country.region === region)
+    .filter(
+      (country) =>
+        region === 'All' || country.region === region
+    )
     .sort((a, b) => {
       if (sortBy === 'name') {
-        return a.name.common.localeCompare(b.name.common)
+        return a.name.common.localeCompare(
+          b.name.common
+        )
       }
 
       if (sortBy === 'population') {
@@ -60,12 +70,10 @@ function Home() {
 
       <div className="cards-grid">
         {displayed.map((country) => (
-          <div className="card" key={country.cca3}>
-            <img src={country.flags.png} alt={country.name.common} />
-            <h2>{country.name.common}</h2>
-            <p>Region: {country.region}</p>
-            <p>Population: {country.population}</p>
-          </div>
+          <CountryCard
+            key={country.cca3}
+            country={country}
+          />
         ))}
       </div>
     </main>

@@ -182,3 +182,19 @@
     border-right-color: var(--border);
   }
 }
+.fav-btn {
+  margin-top: 12px;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  font-size: 14px;
+  color: gray;
+}
+
+.fav-btn--saved {
+  color: crimson;
+  font-weight: 600;
+}
+

@@ -1,7 +1,7 @@
 function CountryPage() {
   return (
     <div>
-      Country Detail Page
+      <h1>Country Page</h1>
     </div>
   )
 }
