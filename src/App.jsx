@@ -1,32 +1,18 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
-import Header from './components/Header'
+import { Routes, Route } from 'react-router-dom'
 import Home from './pages/Home'
+import Favourites from './pages/Favourites'
 import NotFound from './pages/NotFound'
+import CountryPage from './pages/CountryPage'
 import './styles/App.css'
 
 function App() {
   return (
-    <BrowserRouter>
-      <Header />
-
-      <main>
-        <Routes>
-          <Route path="/" element={<Home />} />
-
-          <Route
-            path="/country/:name"
-            element={<div>Country Page</div>}
-          />
-
-          <Route
-            path="/favourites"
-            element={<div>Favourites Page</div>}
-          />
-
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </main>
-    </BrowserRouter>
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/favourites" element={<Favourites />} />
+      <Route path="/country/:code" element={<CountryPage />} />
+      <Route path="*" element={<NotFound />} />
+    </Routes>
   )
 }
 
