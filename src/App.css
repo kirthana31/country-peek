@@ -197,4 +197,21 @@
   color: crimson;
   font-weight: 600;
 }
+@media (max-width: 600px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
 
+  .header {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .filters {
+    flex-direction: column;
+  }
+
+  img {
+    max-width: 100%;
+  }
+}
